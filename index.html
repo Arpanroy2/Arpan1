@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepal water resources · stunning visual guide</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Quicksand:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* ENHANCED: Richer gradient colors */
+            background: linear-gradient(-45deg, #00b4d8, #0077b6, #2a9d8f, #48cae4, #023e8a, #0096c7, #0a9396, #1e6091);
+            background-size: 500% 500%;
+            animation: gradient 15s ease infinite;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+            color: #ffffff;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 50% 25%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 75%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ENHANCED: More realistic water bubbles with better light effects */
+        .bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -100px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: bubble 18s infinite ease-in;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.5), inset -5px -5px 15px rgba(0,0,0,0.2);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .bubble:nth-child(1) { left: 5%; width: 35px; height: 35px; animation-duration: 12s; }
+        .bubble:nth-child(2) { left: 15%; width: 85px; height: 85px; animation-duration: 20s; animation-delay: 2s; }
+        .bubble:nth-child(3) { left: 25%; width: 25px; height: 25px; animation-duration: 10s; animation-delay: 1s; }
+        .bubble:nth-child(4) { left: 35%; width: 60px; height: 60px; animation-duration: 17s; animation-delay: 3s; }
+        .bubble:nth-child(5) { left: 45%; width: 110px; height: 110px; animation-duration: 24s; animation-delay: 0.5s; }
+        .bubble:nth-child(6) { left: 55%; width: 30px; height: 30px; animation-duration: 11s; animation-delay: 4s; }
+        .bubble:nth-child(7) { left: 65%; width: 55px; height: 55px; animation-duration: 16s; animation-delay: 2.5s; }
+        .bubble:nth-child(8) { left: 75%; width: 75px; height: 75px; animation-duration: 21s; animation-delay: 1.5s; }
+        .bubble:nth-child(9) { left: 85%; width: 45px; height: 45px; animation-duration: 14s; animation-delay: 5s; }
+        .bubble:nth-child(10) { left: 95%; width: 65px; height: 65px; animation-duration: 19s; animation-delay: 3.5s; }
+
+        @keyframes bubble {
+            0% { bottom: -100px; transform: translateX(0) scale(1); opacity: 0; }
+            20% { opacity: 0.5; }
+            50% { opacity: 0.7; transform: translateX(40px) scale(1.15); }
+            80% { opacity: 0.3; }
+            100% { bottom: 100vh; transform: translateX(-40px) scale(0.7); opacity: 0; }
+        }
+
+        /* ENHANCED: Main container with better glass morphism and depth */
+        .water-collection {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 3.5rem 3.5rem 3rem 3rem;
+            box-shadow: 0 40px 70px -20px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.4) inset, 0 10px 30px -10px #2a9d8f;
+            padding: 2.5rem 2.2rem 3rem;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ENHANCED: Card backgrounds with richer effects */
+        .page-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 2.4rem;
+            padding: 2.2rem 2.5rem 2rem;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.4), 0 0 0 2px rgba(255, 255, 255, 0.4) inset, 0 10px 30px -15px #2a9d8f;
+            border-left: 8px solid;
+            border-left-color: #2a9d8f;
+            border-top: 2px solid rgba(255, 255, 255, 0.5);
+            border-right: 2px solid rgba(255, 255, 255, 0.4);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            scroll-margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ENHANCED: Card background pattern with better shimmer */
+        .page-card::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(64, 224, 208, 0.15) 10%, transparent 40%);
+            background-size: 100px 100px;
+            pointer-events: none;
+            z-index: 0;
+            animation: shimmer 25s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .page-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-card:hover {
+            box-shadow: 0 45px 70px -20px #0a5c77, 0 0 0 4px rgba(255, 255, 255, 0.6) inset, 0 15px 40px -15px #2a9d8f;
+            background: rgba(255, 255, 255, 0.22);
+            border-left-width: 10px;
+            transform: scale(1.015);
+        }
+
+        /* ENHANCED: Image gallery with better visual depth */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 2rem;
+        }
+
+        .image-item {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.3), 0 0 0 3px rgba(255, 255, 255, 0.4) inset, 0 10px 20px -10px #2a9d8f;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid rgba(42, 157, 143, 0.5);
+            position: relative;
+        }
+
+        .image-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, #2a9d8f40, #1e90ff40, #00ced140, #2a9d8f40);
+            border-radius: 2rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 0;
+        }
+
+        .image-item:hover::before {
+            opacity: 0.6;
+        }
+
+        .image-item:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 35px 55px -15px rgba(0, 0, 0, 0.4), 0 0 0 4px rgba(255, 255, 255, 0.6) inset, 0 20px 30px -10px #2a9d8f;
+            border-color: #2a9d8f;
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .image-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-bottom: 4px solid #2a9d8f;
+            filter: brightness(1.02) contrast(1.02);
+        }
+
+        .image-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(1.05) contrast(1.05);
+        }
+
+        /* ENHANCED: Image content with better transparency */
+        .image-content {
+            padding: 1.5rem 1.5rem 1.8rem;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        /* ===== ENHANCED TEXT STYLES WITH BETTER GRADIENTS ===== */
+        
+        /* Main title with richer gradient */
+        h1 {
+            font-family: 'Cormorant Garamond', 'Quicksand', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa, #e0f2fe, #b8e2f2, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.4), 0 0 40px rgba(42, 157, 143, 0.6);
+            letter-spacing: -0.02em;
+            border-bottom: 4px solid rgba(255, 255, 255, 0.5);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+            margin-bottom: 1.8rem;
+            animation: titleGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.4), 0 0 40px rgba(42, 157, 143, 0.6); }
+            50% { text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.5), 0 0 60px rgba(72, 202, 228, 0.9); }
+        }
+
+        /* Section headings with richer gradient */
+        h2 {
+            font-family: 'Cormorant Garamond', 'Quicksand', serif;
+            font-size: 2.4rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #d0f0ff, #b2e6ff, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 1px 1px 12px rgba(0, 0, 0, 0.5);
+            margin: 0 0 1.2rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h2::before {
+            content: "🌊";
+            font-size: 2.5rem;
+            filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.4));
+            background: rgba(42, 157, 143, 0.3);
+            padding: 0.2rem 0.8rem;
+            border-radius: 60px;
+            animation: wave 2.5s ease-in-out infinite;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Subheadings with enhanced metallic effect */
+        h3 {
+            font-family: 'Cormorant Garamond', 'Quicksand', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #b8e2f2, #a8e6cf, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.4);
+            margin: 2rem 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-left: 6px solid rgba(42, 157, 143, 0.8);
+            padding-left: 1rem;
+        }
+
+        h3 i {
+            background: linear-gradient(135deg, #2a9d8f, #48cae4, #00b4d8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.6rem;
+            border-radius: 50%;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        h3 i:hover {
+            transform: rotate(360deg) scale(1.15);
+            background: rgba(42, 157, 143, 0.4);
+            box-shadow: 0 0 30px rgba(42, 157, 143, 0.8);
+        }
+
+        /* Image title with richer gradient */
+        .image-title {
+            font-family: 'Cormorant Garamond', 'Quicksand', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #e0f7fa, #b2f0e5, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid rgba(42, 157, 143, 0.6);
+            padding-bottom: 0.5rem;
+        }
+
+        .image-title i {
+            background: linear-gradient(135deg, #2a9d8f, #48cae4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 1.6rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.6rem;
+            border-radius: 50%;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-title i:hover {
+            transform: rotate(360deg) scale(1.15);
+            background: rgba(42, 157, 143, 0.4);
+            box-shadow: 0 0 25px rgba(42, 157, 143, 0.7);
+        }
+
+        /* Description text with better readability */
+        .image-description {
+            color: rgba(255, 255, 255, 0.98);
+            text-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+            font-weight: 450;
+            font-size: 1.12rem;
+            line-height: 1.7;
+            letter-spacing: 0.3px;
+        }
+
+        /* Feature list with enhanced hover effects */
+        .feature-list {
+            list-style: none;
+            margin: 1rem 0 0;
+            padding: 0;
+        }
+
+        .feature-list li {
+            font-size: 1.05rem;
+            margin-bottom: 0.8rem;
+            color: rgba(255, 255, 255, 0.98);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .feature-list li:hover {
+            transform: translateX(8px);
+            border-bottom-color: rgba(42, 157, 143, 0.7);
+        }
+
+        .feature-list li i {
+            background: linear-gradient(135deg, #2a9d8f, #48cae4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 1.3rem;
+            width: 1.8rem;
+            text-align: center;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+        }
+
+        .feature-list li strong {
+            background: linear-gradient(135deg, #ffffff, #b2f0e5, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* Paragraph text with enhanced readability */
+        p {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.98);
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+            line-height: 1.8;
+            letter-spacing: 0.3px;
+        }
+
+        /* ENHANCED: Navigation links with better effects */
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 1rem;
+            margin-top: 2.8rem;
+            padding-top: 2rem;
+            border-top: 5px dotted rgba(255, 255, 255, 0.4);
+            justify-content: center;
+            position: relative;
+        }
+
+        .nav-links a {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0.8rem 1.6rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: white;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 12px 25px -10px rgba(0, 0, 0, 0.4), 0 0 0 3px rgba(255, 255, 255, 0.2) inset, 0 5px 15px -5px #2a9d8f;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Quicksand', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            animation: navShimmer 4s infinite;
+        }
+
+        @keyframes navShimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .nav-links a:hover {
+            background: rgba(42, 157, 143, 0.35);
+            border-color: white;
+            color: white;
+            transform: translateY(-8px) scale(1.07);
+            box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(255, 255, 255, 0.5) inset, 0 10px 30px -8px #2a9d8f;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+        }
+
+        .nav-links a i {
+            background: linear-gradient(135deg, #2a9d8f, #48cae4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 1.2rem;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .nav-links a:hover i {
+            transform: rotate(360deg) scale(1.2);
+            background: linear-gradient(135deg, #ffffff, #e0f7fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* ENHANCED: Footer with better visual appeal */
+        .footer-note {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-style: italic;
+            border-top: 3px solid rgba(255, 255, 255, 0.4);
+            padding-top: 1.3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .footer-note span {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.4), 0 5px 20px -5px #2a9d8f;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+            color: white;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+            animation: footerPulse 4s ease-in-out infinite;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        @keyframes footerPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.4), 0 5px 20px -5px #2a9d8f; }
+            50% { transform: scale(1.03); box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 0 10px 30px -5px #2a9d8f; }
+        }
+
+        /* ENHANCED: Stats container with richer effects */
+        .stats-container {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 2.5rem;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 25px 45px -15px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(255, 255, 255, 0.2) inset, 0 15px 35px -10px #2a9d8f;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .stats-container:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 35px 55px -15px rgba(0, 0, 0, 0.6), 0 0 0 5px rgba(255, 255, 255, 0.3) inset, 0 20px 45px -10px #2a9d8f;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stats-container i {
+            background: linear-gradient(135deg, #2a9d8f, #48cae4, #00b4d8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 3.5rem !important;
+            animation: iconPulse 3s ease-in-out infinite;
+            filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.5));
+        }
+
+        .stats-container h4 {
+            background: linear-gradient(135deg, #ffffff, #b2f0e5, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 2.2rem !important;
+            margin: 0.7rem 0 !important;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .stats-container p {
+            color: rgba(255, 255, 255, 0.98) !important;
+            font-size: 1.2rem !important;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.5)); }
+            50% { transform: scale(1.15); filter: drop-shadow(0 12px 30px rgba(42, 157, 143, 0.8)); }
+        }
+
+        /* ENHANCED: Featured image with richer effects */
+        .featured-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 2.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 35px 55px -20px rgba(0, 0, 0, 0.6), 0 0 0 8px rgba(255, 255, 255, 0.35), 0 20px 40px -15px #2a9d8f;
+            border: 4px solid rgba(42, 157, 143, 0.7);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            filter: brightness(1.05) contrast(1.05);
+        }
+
+        .featured-image:hover {
+            transform: scale(1.04) rotate(0.8deg);
+            box-shadow: 0 45px 65px -20px rgba(0, 0, 0, 0.7), 0 0 0 12px rgba(255, 255, 255, 0.45), 0 30px 55px -15px #2a9d8f;
+            filter: brightness(1.1) contrast(1.1);
+        }
+
+        /* ENHANCED: Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 16px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #2a9d8f, #48cae4, #00b4d8);
+            border-radius: 10px;
+            border: 4px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 25px rgba(42, 157, 143, 0.6);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #1d7a8c, #2a9d8f, #48cae4);
+        }
+
+        /* ENHANCED: Highlight class */
+        .highlight {
+            background: linear-gradient(135deg, rgba(42, 157, 143, 0.35), rgba(72, 202, 228, 0.35));
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        /* ENHANCED: Loading animation */
+        @keyframes imageLoad {
+            0% { opacity: 0; transform: scale(0.92) blur(5px); }
+            100% { opacity: 1; transform: scale(1) blur(0); }
+        }
+
+        img {
+            animation: imageLoad 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* ENHANCED: Selection styling */
+        ::selection {
+            background: rgba(42, 157, 143, 0.7);
+            color: white;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive - unchanged */
+        @media (max-width: 700px) {
+            .water-collection { padding: 1.5rem; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.9rem; }
+            h3 { font-size: 1.6rem; }
+            .page-card { padding: 1.6rem; }
+            .image-gallery { grid-template-columns: 1fr; }
+            .bubble { display: none; }
+            .image-title { font-size: 1.4rem; }
+            .feature-list li { font-size: 0.95rem; }
+            p { font-size: 1rem; }
+        }
+
+        /* Ensure all text has proper contrast */
+        .image-description,
+        .feature-list li,
+        p,
+        .nav-links a,
+        .footer-note span {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating bubbles -->
+    <div class="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <div class="water-collection">
+        <!-- INTRODUCTION / index -->
+        <section id="index" class="page-card">
+            <h1><i class="fas fa-droplet"></i> Water resources of Nepal</h1>
+            <h2>Introduction</h2>
+            <img src="himalayas.jpg" alt="Himalayas - Source of Nepal's water" class="featured-image" onerror="this.style.display='none'">
+            <div class="image-content" style="border-radius: 2rem; margin-top: -1rem;">
+                <div class="image-title">
+                    <i class="fas fa-mountain"></i> The Himalayan Water Tower
+                </div>
+                <p class="image-description">The majestic Himalayas are the source of Nepal's abundant water resources, containing over 3,000 glaciers and 2,000 glacial lakes. These <span class="highlight">"Water Towers of Asia"</span> feed all major river systems in Nepal.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-snowflake"></i> <strong>Permanent snow cover:</strong> 8,000+ sq km</li>
+                    <li><i class="fas fa-water"></i> <strong>Glacial reserves:</strong> 480 billion cubic meters</li>
+                    <li><i class="fas fa-river"></i> <strong>Rivers originated:</strong> 6,000+</li>
+                    <li><i class="fas fa-temperature-high"></i> <strong>Altitude range:</strong> 4,500m - 8,848m</li>
+                </ul>
+            </div>
+            <p>Nepal is one of the richest countries in the world in terms of water resources. Due to its unique geography and location between China and India, Nepal has abundant rivers, lakes, glaciers, and groundwater sources.</p>
+            <p>The water resources of Nepal play a vital role in agriculture, hydropower, tourism, and daily life. Nepal is considered the <span class="highlight">second richest country</span> in water resources after Brazil.</p>
+            <p>Major sources of water in Nepal include rivers, lakes, ponds, glaciers, and underground water.</p>
+        </section>
+
+        <!-- MAJOR RIVERS -->
+        <section id="rivers" class="page-card">
+            <h1><i class="fas fa-river"></i> Major Rivers of Nepal</h1>
+            <p>Nepal has more than <span class="highlight">6,000 rivers and rivulets</span>. These rivers originate mainly from the Himalayas.</p>
+            
+            <h3><i class="fas fa-river"></i> Koshi River - The Sorrow of Bihar</h3>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="koshi1.jpg" alt="Koshi River view 1" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-water"></i> Saptakoshi River
+                        </div>
+                        <p class="image-description">The Koshi River is formed by seven tributaries, hence the name Saptakoshi. It's one of the largest tributaries of the Ganges.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-ruler"></i> <strong>Length:</strong> 729 km total, 190 km in Nepal</li>
+                            <li><i class="fas fa-tint"></i> <strong>Discharge:</strong> 2,500 m³/s</li>
+                            <li><i class="fas fa-mountain"></i> <strong>Origin:</strong> Tibet/Nepal border</li>
+                            <li><i class="fas fa-bolt"></i> <strong>Hydropower:</strong> 3,500 MW potential</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="image-item">
+                    <img src="koshi2.jpg" alt="Koshi River view 2" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-map"></i> Koshi River Basin
+                        </div>
+                        <p class="image-description">The Koshi River basin covers 74,500 sq km, spreading across Tibet, Nepal, and India. It's known for its powerful flow and sediment load.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-droplet"></i> <strong>Sediment load:</strong> 120 million tons/year</li>
+                            <li><i class="fas fa-leaf"></i> <strong>Irrigation potential:</strong> 1.2 million hectares</li>
+                            <li><i class="fas fa-fish"></i> <strong>Fish species:</strong> 102+</li>
+                            <li><i class="fas fa-dam"></i> <strong>Major project:</strong> Saptakoshi High Dam</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-river"></i> Gandaki River - The Narayani System</h3>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="gandaki1.jpg" alt="Gandaki River view 1" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-water"></i> Kali Gandaki Gorge
+                        </div>
+                        <p class="image-description">The Gandaki River flows through the deepest gorge in the world, between Annapurna and Dhaulagiri, reaching depths of 5,500m.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-ruler"></i> <strong>Length:</strong> 630 km</li>
+                            <li><i class="fas fa-mountain"></i> <strong>Deepest gorge:</strong> 5,571m</li>
+                            <li><i class="fas fa-shield"></i> <strong>Sacred:</strong> Shaligram stones found here</li>
+                            <li><i class="fas fa-bolt"></i> <strong>Power:</strong> 5,270 MW potential</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="image-item">
+                    <img src="gandaki2.jpg" alt="Gandaki River view 2" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-tree"></i> Narayani River
+                        </div>
+                        <p class="image-description">Known as Narayani in the lower reaches, this river supports the Chitwan National Park, a UNESCO World Heritage Site.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-paw"></i> <strong>Wildlife:</strong> One-horned rhino, Bengal tiger</li>
+                            <li><i class="fas fa-leaf"></i> <strong>Watershed:</strong> 37,500 sq km</li>
+                            <li><i class="fas fa-water"></i> <strong>Discharge:</strong> 1,760 m³/s</li>
+                            <li><i class="fas fa-dam"></i> <strong>Projects:</strong> Gandak Barrage, Kaligandaki A</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-river"></i> Karnali River - The Longest River</h3>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="karnali1.jpg" alt="Karnali River view 1" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-water"></i> Karnali - The Ghaghara
+                        </div>
+                        <p class="image-description">The Karnali is Nepal's longest river, flowing from Mount Kailash in Tibet through western Nepal into India, where it's known as Ghaghara.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-ruler"></i> <strong>Length:</strong> 1,080 km (507 km in Nepal)</li>
+                            <li><i class="fas fa-tint"></i> <strong>Largest volume:</strong> 1,440 m³/s</li>
+                            <li><i class="fas fa-bolt"></i> <strong>Hydropower:</strong> 32,000 MW potential</li>
+                            <li><i class="fas fa-raft"></i> <strong>Rafting:</strong> World-class rapids</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="image-item">
+                    <img src="karnali2.jpg" alt="Karnali River view 2" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-leaf"></i> Karnali Watershed
+                        </div>
+                        <p class="image-description">The Karnali basin supports diverse ecosystems, from high Himalayas to the Terai, including Bardiya National Park.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-map"></i> <strong>Basin area:</strong> 45,000 sq km</li>
+                            <li><i class="fas fa-fish"></i> <strong>Endemic species:</strong> Golden mahseer</li>
+                            <li><i class="fas fa-dam"></i> <strong>Major project:</strong> West Seti Dam</li>
+                            <li><i class="fas fa-tree"></i> <strong>Protected areas:</strong> Shey Phoksundo, Bardiya</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAKES OF NEPAL -->
+        <section id="lakes" class="page-card">
+            <h1><i class="fas fa-water"></i> Lakes of Nepal</h1>
+            <p>Nepal has many beautiful and important lakes – from high Himalaya to the lowland.</p>
+
+            <h3><i class="fas fa-water"></i> Phewa Lake - Pokhara's Jewel</h3>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="phewa1.jpg" alt="Phewa Lake view 1" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-mountain"></i> Phewa Lake & Annapurna Range
+                        </div>
+                        <p class="image-description">Phewa Lake is the second largest lake in Nepal, famous for its reflection of the Annapurna and Machhapuchhre mountains.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-ruler"></i> <strong>Area:</strong> 4.43 sq km</li>
+                            <li><i class="fas fa-chart-line"></i> <strong>Depth:</strong> 24m maximum</li>
+                            <li><i class="fas fa-temple"></i> <strong>Famous landmark:</strong> Taal Barahi Temple</li>
+                            <li><i class="fas fa-ship"></i> <strong>Tourism:</strong> 1 million+ visitors/year</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="image-item">
+                    <img src="phewa2.jpg" alt="Phewa Lake view 2" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-boat"></i> Boating Paradise
+                        </div>
+                        <p class="image-description">Boating on Phewa Lake is a magical experience, offering stunning views of the Himalayas and surrounding forests.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-fish"></i> <strong>Biodiversity:</strong> 16 fish species</li>
+                            <li><i class="fas fa-water"></i> <strong>Water quality:</strong> Freshwater, slightly eutrophic</li>
+                            <li><i class="fas fa-hiking"></i> <strong>Activities:</strong> Boating, kayaking, lakeside walks</li>
+                            <li><i class="fas fa-sun"></i> <strong>Best time:</strong> October-April</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-water"></i> Rara Lake - Queen of Lakes</h3>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="rara1.jpg" alt="Rara Lake" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-crown"></i> Rara Lake - The Queen
+                        </div>
+                        <p class="image-description">Rara Lake is Nepal's largest and deepest lake, located in the remote Mugu District at 2,990m altitude.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-ruler"></i> <strong>Area:</strong> 10.8 sq km</li>
+                            <li><i class="fas fa-chart-line"></i> <strong>Depth:</strong> 167m (deepest in Nepal)</li>
+                            <li><i class="fas fa-fish"></i> <strong>Unique species:</strong> Rara snow trout (endemic)</li>
+                            <li><i class="fas fa-leaf"></i> <strong>Park:</strong> Rara National Park</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-water"></i> Begnas Lake</h3>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="begnas1.jpg" alt="Begnas Lake" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-fish"></i> Begnas Lake - Fisherman's Delight
+                        </div>
+                        <p class="image-description">Begnas Lake, the third largest in Nepal, is less commercialized than Phewa and offers authentic experiences.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-ruler"></i> <strong>Area:</strong> 3.28 sq km</li>
+                            <li><i class="fas fa-chart-line"></i> <strong>Depth:</strong> 10m average</li>
+                            <li><i class="fas fa-fish"></i> <strong>Fisheries:</strong> 15+ species, important for locals</li>
+                            <li><i class="fas fa-hiking"></i> <strong>Nearby:</strong> Rupa Lake, hiking trails</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-water"></i> Tilicho Lake - World's Highest</h3>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="tilicho1.jpg" alt="Tilicho Lake" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-snowflake"></i> Tilicho Lake - 4,919m
+                        </div>
+                        <p class="image-description">Tilicho Lake is one of the highest lakes in the world, located in the Annapurna range, sacred to both Hindus and Buddhists.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-ruler"></i> <strong>Altitude:</strong> 4,919m (16,138 ft)</li>
+                            <li><i class="fas fa-ruler"></i> <strong>Area:</strong> 4.8 sq km</li>
+                            <li><i class="fas fa-hiking"></i> <strong>Trekkers:</strong> 5,000+ annually</li>
+                            <li><i class="fas fa-book"></i> <strong>Mythology:</strong> Mentioned in Ramayana</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GLACIERS -->
+        <section id="glaciers" class="page-card">
+            <h1><i class="fas fa-snowflake"></i> Glaciers & Snow resources</h1>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="glacier1.jpg" alt="Himalayan Glacier 1" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-snowflake"></i> Himalayan Glaciers
+                        </div>
+                        <p class="image-description">Nepal's Himalayas contain over 3,000 glaciers, covering 5,324 sq km, storing 480 billion cubic meters of ice.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-hashtag"></i> <strong>Total glaciers:</strong> 3,252</li>
+                            <li><i class="fas fa-ruler"></i> <strong>Ice volume:</strong> 480 km³</li>
+                            <li><i class="fas fa-tint"></i> <strong>Meltwater:</strong> 35 billion m³/year</li>
+                            <li><i class="fas fa-chart-line"></i> <strong>Retreat rate:</strong> 20-30 m/year</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="image-item">
+                    <img src="glacier2.jpg" alt="Himalayan Glacier 2" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-temperature-high"></i> Glacial Melt
+                        </div>
+                        <p class="image-description">Climate change is accelerating glacial melt, forming new glacial lakes and increasing GLOF risks.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-exclamation-triangle"></i> <strong>Glacial lakes:</strong> 2,074</li>
+                            <li><i class="fas fa-skull-crosswind"></i> <strong>High-risk lakes:</strong> 21</li>
+                            <li><i class="fas fa-temperature-up"></i> <strong>Temp rise:</strong> 0.6°C/decade</li>
+                            <li><i class="fas fa-chart-line"></i> <strong>Ice loss:</strong> 0.4%/year</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HYDROPOWER -->
+        <section id="hydropower" class="page-card">
+            <h1><i class="fas fa-bolt"></i> Hydropower potential</h1>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="hydropower1.jpg" alt="Hydropower project 1" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-bolt"></i> Hydropower Projects
+                        </div>
+                        <p class="image-description">Nepal's steep rivers offer immense hydropower potential, with theoretical capacity of 83,000 MW.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-bolt"></i> <strong>Economic potential:</strong> 42,000 MW</li>
+                            <li><i class="fas fa-chart-bar"></i> <strong>Current capacity:</strong> 1,200 MW</li>
+                            <li><i class="fas fa-hard-hat"></i> <strong>Under construction:</strong> 3,000 MW</li>
+                            <li><i class="fas fa-globe"></i> <strong>Rank:</strong> 2nd richest water resources</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="image-item">
+                    <img src="hydropower2.jpg" alt="Hydropower project 2" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-solar-panel"></i> Clean Energy
+                        </div>
+                        <p class="image-description">Hydropower provides clean, renewable energy, reducing dependence on fossil fuels and supporting Nepal's economy.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-leaf"></i> <strong>CO2 saved:</strong> 5 million tons/year</li>
+                            <li><i class="fas fa-rupee-sign"></i> <strong>Revenue potential:</strong> $10 billion/year</li>
+                            <li><i class="fas fa-chart-line"></i> <strong>Growth:</strong> 10% annual increase</li>
+                            <li><i class="fas fa-hand-holding-usd"></i> <strong>Investment:</strong> $50 billion needed</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IRRIGATION -->
+        <section id="irrigation" class="page-card">
+            <h1><i class="fas fa-tractor"></i> Irrigation system</h1>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="irrigation1.jpg" alt="Irrigation canal 1" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-tractor"></i> Irrigation Canals
+                        </div>
+                        <p class="image-description">Nepal's irrigation systems support agriculture, which employs 65% of the population.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-seedling"></i> <strong>Irrigated land:</strong> 1.3 million hectares</li>
+                            <li><i class="fas fa-water"></i> <strong>Major canals:</strong> 1,400 km</li>
+                            <li><i class="fas fa-chart-line"></i> <strong>Efficiency:</strong> 35% currently</li>
+                            <li><i class="fas fa-bullseye"></i> <strong>Target:</strong> 2.2 million hectares</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="image-item">
+                    <img src="irrigation2.jpg" alt="Irrigation canal 2" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-hand-holding-water"></i> Traditional & Modern
+                        </div>
+                        <p class="image-description">From ancient rajkulo systems to modern canals, irrigation transforms farming in Nepal.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-history"></i> <strong>Ancient systems:</strong> 500+ years old</li>
+                            <li><i class="fas fa-rice"></i> <strong>Major crops:</strong> Rice, wheat, maize</li>
+                            <li><i class="fas fa-sun"></i> <strong>Dry season farming:</strong> +40% yield</li>
+                            <li><i class="fas fa-project-diagram"></i> <strong>Major projects:</strong> Mahakali, Gandak, Kosi</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DRINKING WATER -->
+        <section id="drinking-water" class="page-card">
+            <h1><i class="fas fa-faucet"></i> Drinking water supply</h1>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="drinkingwater1.jpg" alt="Drinking water source 1" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-faucet"></i> Natural Springs
+                        </div>
+                        <p class="image-description">Nepal's hills are dotted with natural springs (dhara), providing clean water to rural communities for centuries.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-water"></i> <strong>Springs:</strong> 6,000+ documented</li>
+                            <li><i class="fas fa-users"></i> <strong>Users:</strong> 12 million rural people</li>
+                            <li><i class="fas fa-tint"></i> <strong>Flow rate:</strong> 0.5-5 L/sec average</li>
+                            <li><i class="fas fa-shield-alt"></i> <strong>Protected:</strong> 40% of springs</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="image-item">
+                    <img src="drinkingwater2.jpg" alt="Drinking water source 2" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-city"></i> Urban Supply
+                        </div>
+                        <p class="image-description">Cities like Kathmandu face water shortages despite abundant resources, requiring innovative solutions.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-tint"></i> <strong>Demand:</strong> 350 MLD, supply: 150 MLD</li>
+                            <li><i class="fas fa-chart-line"></i> <strong>Coverage:</strong> 87% national</li>
+                            <li><i class="fas fa-bolt"></i> <strong>Projects:</strong> Melamchi Water Supply</li>
+                            <li><i class="fas fa-clock"></i> <strong>Daily supply:</strong> 4-6 hours average</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHALLENGES -->
+        <section id="challenges" class="page-card">
+            <h1><i class="fas fa-exclamation-triangle"></i> Challenges in water resources</h1>
+            
+            <h3><i class="fas fa-water"></i> Floods</h3>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="flood1.jpg" alt="Flood in Nepal 1" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-house-flood-water"></i> Monsoon Floods
+                        </div>
+                        <p class="image-description">Annual monsoon floods affect thousands in Terai, causing loss of life and property.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-users"></i> <strong>Affected annually:</strong> 500,000+</li>
+                            <li><i class="fas fa-calendar"></i> <strong>Season:</strong> June-September</li>
+                            <li><i class="fas fa-skull"></i> <strong>Avg deaths:</strong> 200-300/year</li>
+                            <li><i class="fas fa-money-bill"></i> <strong>Damage:</strong> $100 million/year</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="image-item">
+                    <img src="flood2.jpg" alt="Flood in Nepal 2" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-map"></i> Flood-Prone Areas
+                        </div>
+                        <p class="image-description">Terai districts like Saptari, Siraha, and Mahottari are most vulnerable to flooding.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-map-pin"></i> <strong>High-risk districts:</strong> 20</li>
+                            <li><i class="fas fa-chart-line"></i> <strong>Flood frequency:</strong> Every 2-3 years</li>
+                            <li><i class="fas fa-arrow-up"></i> <strong>Increasing trend:</strong> +15% last decade</li>
+                            <li><i class="fas fa-tree"></i> <strong>Mitigation:</strong> Early warning systems</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-mountain"></i> Landslides</h3>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="landslide1.jpg" alt="Landslide 1" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-mountain"></i> Hill Landslides
+                        </div>
+                        <p class="image-description">Steep slopes and monsoon rains trigger landslides across Nepal's hilly regions.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-chart-line"></i> <strong>Annual events:</strong> 200-300</li>
+                            <li><i class="fas fa-skull"></i> <strong>Deaths:</strong> 100-150/year</li>
+                            <li><i class="fas fa-road"></i> <strong>Roads blocked:</strong> 50+ highways/year</li>
+                            <li><i class="fas fa-calendar"></i> <strong>Peak:</strong> July-August</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="image-item">
+                    <img src="landslide2.jpg" alt="Landslide 2" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-hard-hat"></i> Mitigation Efforts
+                        </div>
+                        <p class="image-description">Bio-engineering and retaining walls help reduce landslide risks in vulnerable areas.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-tree"></i> <strong>Bio-engineering:</strong> 500 km treated</li>
+                            <li><i class="fas fa-shield"></i> <strong>Retaining walls:</strong> 200 km built</li>
+                            <li><i class="fas fa-clock"></i> <strong>Early warning:</strong> 15 systems</li>
+                            <li><i class="fas fa-users"></i> <strong>Community trained:</strong> 50,000+</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <h3><i class="fas fa-temperature-high"></i> Climate Change</h3>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="climatechange1.jpg" alt="Climate change impact 1" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-chart-line"></i> Rising Temperatures
+                        </div>
+                        <p class="image-description">Nepal is warming faster than global average, affecting water resources and agriculture.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-temperature-up"></i> <strong>Temp rise:</strong> 0.6°C/decade</li>
+                            <li><i class="fas fa-snowflake"></i> <strong>Glacier retreat:</strong> 30 m/year</li>
+                            <li><i class="fas fa-cloud-rain"></i> <strong>Rainfall change:</strong> -3.7% overall</li>
+                            <li><i class="fas fa-calendar"></i> <strong>Monsoon shift:</strong> 10 days delay</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="image-item">
+                    <img src="climatechange2.jpg" alt="Climate change impact 2" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-tint"></i> Water Scarcity
+                        </div>
+                        <p class="image-description">Climate change increases water stress, with drier dry seasons and more intense rainfall.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-drought"></i> <strong>Drought frequency:</strong> +20%</li>
+                            <li><i class="fas fa-tint"></i> <strong>Springs drying:</strong> 30% in mid-hills</li>
+                            <li><i class="fas fa-bolt"></i> <strong>Hydropower impact:</strong> -15% dry season</li>
+                            <li><i class="fas fa-chart-line"></i> <strong>Adaptation:</strong> Climate-smart agriculture</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WATER CONSERVATION -->
+        <section id="conservation" class="page-card">
+            <h1><i class="fas fa-leaf"></i> Water conservation</h1>
+            
+            <h3><i class="fas fa-cloud-rain"></i> Rainwater Harvesting</h3>
+            <div class="image-gallery">
+                <div class="image-item">
+                    <img src="rainwater1.jpg" alt="Rainwater harvesting 1" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-cloud-rain"></i> Traditional Harvesting
+                        </div>
+                        <p class="image-description">Nepal has ancient traditions of rainwater harvesting, from stone spouts to pond systems.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-history"></i> <strong>Ancient systems:</strong> 1,000+ years old</li>
+                            <li><i class="fas fa-tint"></i> <strong>Potential:</strong> 150 billion L/year</li>
+                            <li><i class="fas fa-home"></i> <strong>Households:</strong> 200,000+ with systems</li>
+                            <li><i class="fas fa-chart-line"></i> <strong>Growth:</strong> 15% annual increase</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="image-item">
+                    <img src="rainwater2.jpg" alt="Rainwater harvesting 2" onerror="this.parentElement.style.display='none'">
+                    <div class="image-content">
+                        <div class="image-title">
+                            <i class="fas fa-hand-holding-heart"></i> Community Conservation
+                        </div>
+                        <p class="image-description">Community-led watershed management helps restore springs and protect water sources.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-users"></i> <strong>Groups:</strong> 5,000+ water user groups</li>
+                            <li><i class="fas fa-tree"></i> <strong>Watersheds protected:</strong> 500,000 ha</li>
+                            <li><i class="fas fa-spring"></i> <strong>Springs revived:</strong> 2,000+</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Success rate:</strong> 80%</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSION -->
+        <section id="conclusion" class="page-card">
+            <h1><i class="fas fa-star"></i> Conclusion</h1>
+            <p>Nepal is a <span class="highlight">water-rich country</span> with great potential – blue gold waiting to be harnessed wisely.</p>
+            <p>If managed properly, water resources can bring economic development, energy independence, and prosperity.</p>
+            <p>Water is the <span class="highlight">backbone of Nepal's future growth</span>, and its conservation is a national priority.</p>
+            
+            <div class="stats-container">
+                <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-around; text-align: center;">
+                    <div>
+                        <i class="fas fa-river"></i>
+                        <h4>6,000+</h4>
+                        <p>Rivers & Streams</p>
+                    </div>
+                    <div>
+                        <i class="fas fa-snowflake"></i>
+                        <h4>3,252</h4>
+                        <p>Glaciers</p>
+                    </div>
+                    <div>
+                        <i class="fas fa-water"></i>
+                        <h4>5,358</h4>
+                        <p>Lakes</p>
+                    </div>
+                    <div>
+                        <i class="fas fa-bolt"></i>
+                        <h4>83,000 MW</h4>
+                        <p>Hydropower Potential</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- navigation -->
+        <div class="nav-links">
+            <a href="#index"><i class="fas fa-home"></i> Home</a>
+            <a href="#rivers"><i class="fas fa-river"></i> Rivers</a>
+            <a href="#lakes"><i class="fas fa-water"></i> Lakes</a>
+            <a href="#glaciers"><i class="fas fa-snowflake"></i> Glaciers</a>
+            <a href="#hydropower"><i class="fas fa-bolt"></i> Power</a>
+            <a href="#irrigation"><i class="fas fa-tractor"></i> Irrigation</a>
+            <a href="#drinking-water"><i class="fas fa-faucet"></i> Drinking</a>
+            <a href="#challenges"><i class="fas fa-exclamation-triangle"></i> Challenges</a>
+            <a href="#conservation"><i class="fas fa-leaf"></i> Conservation</a>
+            <a href="#conclusion"><i class="fas fa-star"></i> Conclusion</a>
+            <a href="#index"><i class="fas fa-undo-alt"></i> Back</a>
+        </div>
+
+        <div class="footer-note">
+            <span>💦 10 chapters · complete overview of Nepal's water resources</span>
+            <span>✨ नेपालको जलस्रोत</span>
+        </div>
+    </div>
+
+    <!-- smooth scroll -->
+    <script>
+        (function() {
+            document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start',
+                        });
+                        history.pushState(null, null, targetId);
+                    }
+                });
+            });
+
+            if (window.location.hash) {
+                const el = document.querySelector(window.location.hash);
+                if (el) {
+                    setTimeout(() => {
+                        el.scrollIntoView({ behavior: 'auto' });
+                    }, 100);
+                }
+            }
+
+            // Add loading animation for images
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('load', function() {
+                    this.style.animation = 'imageLoad 0.5s ease-out';
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
